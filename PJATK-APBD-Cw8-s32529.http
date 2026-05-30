@@ -1,0 +1,70 @@
+@PJATK_APBD_Cw8_s32529_HostAddress = http://localhost:5297
+
+### Zad2: wszyscy pacjenci
+GET {{PJATK_APBD_Cw8_s32529_HostAddress}}/api/patients
+Accept: application/json
+
+### Zad2: filtrowanie po imieniu/nazwisku (LIKE %an%)
+GET {{PJATK_APBD_Cw8_s32529_HostAddress}}/api/patients?search=an
+Accept: application/json
+
+### Zad3: przypisanie lozka - sukces (201 Created)
+POST {{PJATK_APBD_Cw8_s32529_HostAddress}}/api/patients/90010112345/bedassignments
+Content-Type: application/json
+
+{
+  "from": "2026-07-01T10:00:00",
+  "bedType": "Standard",
+  "ward": "Kardiologia"
+}
+
+### Zad3: lozko zajete bezterminowo (404)
+POST {{PJATK_APBD_Cw8_s32529_HostAddress}}/api/patients/90010112345/bedassignments
+Content-Type: application/json
+
+{
+  "from": "2026-07-01T09:00:00",
+  "bedType": "Intensywna terapia",
+  "ward": "Chirurgia"
+}
+
+### Zad3: brak lozka tego typu w oddziale (404)
+POST {{PJATK_APBD_Cw8_s32529_HostAddress}}/api/patients/90010112345/bedassignments
+Content-Type: application/json
+
+{
+  "from": "2026-07-01T09:00:00",
+  "bedType": "Standard",
+  "ward": "Chirurgia"
+}
+
+### Zad3: nieistniejacy oddzial (404)
+POST {{PJATK_APBD_Cw8_s32529_HostAddress}}/api/patients/90010112345/bedassignments
+Content-Type: application/json
+
+{
+  "from": "2026-07-01T09:00:00",
+  "bedType": "Standard",
+  "ward": "Kardiochirurgia"
+}
+
+### Zad3: nieistniejacy pacjent (404)
+POST {{PJATK_APBD_Cw8_s32529_HostAddress}}/api/patients/00000000000/bedassignments
+Content-Type: application/json
+
+{
+  "from": "2026-07-01T09:00:00",
+  "bedType": "Standard",
+  "ward": "Kardiologia"
+}
+
+### Zad3: bledny zakres dat - to < from (400 Bad Request)
+POST {{PJATK_APBD_Cw8_s32529_HostAddress}}/api/patients/90010112345/bedassignments
+Content-Type: application/json
+
+{
+  "from": "2026-07-10T09:00:00",
+  "to": "2026-07-01T09:00:00",
+  "bedType": "Standard",
+  "ward": "Kardiologia"
+}
